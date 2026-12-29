@@ -32,7 +32,7 @@ const WatchList = () => {
       try {
 
         const res = await axios.get(
-          "http://localhost:3002/watchlist",
+          "https://trade-axis-backend.vercel.app/watchlist",
           {
             withCredentials: true
           }
@@ -71,7 +71,7 @@ const WatchList = () => {
       try {
 
         const res = await axios.get(
-          "http://localhost:3002/searchStocks",
+          "https://trade-axis-backend.vercel.app/searchStocks",
           {
             params: {
               query: searchQuery

@@ -12,7 +12,7 @@ const Orders = () => {
             try {
 
                 const res = await axios.get(
-                    "http://localhost:3002/allOrders",
+                    "https://trade-axis-backend.vercel.app/allOrders",
                     {
                         withCredentials: true
                     }

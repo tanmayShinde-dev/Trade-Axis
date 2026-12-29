@@ -14,13 +14,13 @@ const Login = () => {
         try {
 
             const res = await axios.post(
-                "http://localhost:3002/login",
+                "https://trade-axis-backend.vercel.app/login",
                 { email, password },
                 { withCredentials: true }
             );
 
             if (res.data.success) {
-                window.location.href = "http://localhost:3001";
+                window.location.href = "https://trade-axis-dashboard.vercel.app";
             }
 
         } catch (error) {

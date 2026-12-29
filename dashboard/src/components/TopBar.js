@@ -13,7 +13,7 @@ const TopBar = () => {
       try {
 
         const res = await axios.get(
-          "http://localhost:3002/indices",
+          "https://trade-axis-backend.vercel.app/indices",
           {
             withCredentials: true
           }

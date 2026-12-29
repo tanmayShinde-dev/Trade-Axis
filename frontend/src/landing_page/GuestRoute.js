@@ -9,7 +9,7 @@ const GuestRoute = ({ children }) => {
     useEffect(() => {
 
         axios.get(
-            "http://localhost:3002/check-session",
+            "https://trade-axis-backend.vercel.app/check-session",
             { withCredentials: true }
         )
         .then((res) => {
@@ -17,7 +17,7 @@ const GuestRoute = ({ children }) => {
             if (res.data.success) {
 
                 window.location.replace(
-                    "http://localhost:3001"
+                    "https://trade-axis-dashboard.vercel.app"
                 );
 
             } else {

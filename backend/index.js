@@ -25,10 +25,12 @@ const url = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors({
+aapp.use(cors({
     origin: [
         "http://localhost:3000",
-        "http://localhost:3001"
+        "http://localhost:3001",
+        "https://trade-axis-frontend-omega.vercel.app",
+        "https://trade-axis-dashboard.vercel.app"
     ],
     credentials: true
 }));
@@ -195,14 +197,30 @@ app.get('/allPositions', userVerification, async (req, res) => {
 // });
 
 
-app.listen(PORT, async () => {
-    console.log("App started!");
+// app.listen(PORT, async () => {
+//     console.log("App started!");
 
-    try {
-        await mongoose.connect(url);
+//     try {
+//         await mongoose.connect(url);
+//         console.log("MONGODB Connected");
+//     } catch (err) {
+//         console.log("MongoDB Error:", err.message);
+//     }
+
+// });
+
+mongoose.connect(url)
+    .then(() => {
         console.log("MONGODB Connected");
-    } catch (err) {
+    })
+    .catch((err) => {
         console.log("MongoDB Error:", err.message);
-    }
+    });
 
-});
+if (process.env.NODE_ENV !== "production") {
+    app.listen(PORT, () => {
+        console.log("App started!");
+    });
+}
+
+module.exports = app;

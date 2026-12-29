@@ -18,7 +18,7 @@ const OrderWindow = ({ stock, mode, onClose }) => {
         try {
 
             const res = await axios.post(
-                "http://localhost:3002/placeOrder",
+                "https://trade-axis-backend.vercel.app/placeOrder",
                 {
                     symbol: stock.symbol,
                     qty: qty,

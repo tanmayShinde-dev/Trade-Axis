@@ -7,7 +7,7 @@ const ProtectedRoute = ({ children }) => {
 
     useEffect(() => {
 
-        axios.get("http://localhost:3002/verify", {
+        axios.get("https://trade-axis-backend.vercel.app/verify", {
             withCredentials: true
         })
         .then((res) => {
@@ -30,7 +30,7 @@ const ProtectedRoute = ({ children }) => {
     }
 
     if (isAuthenticated === false) {
-        window.location.replace("http://localhost:3000/login");
+        window.location.replace("https://trade-axis-frontend-omega.vercel.app/login");
         return null;
     }
 

@@ -25,12 +25,12 @@ const Menu = () => {
     try {
 
       await axios.post(
-        "http://localhost:3002/logout",
+        "https://trade-axis-backend.vercel.app/logout",
         {},
         { withCredentials: true }
       );
 
-      window.location.replace("http://localhost:3000/login");
+      window.location.replace("https://trade-axis-frontend-omega.vercel.app/login");
 
     } catch (error) {
       console.log(error);
