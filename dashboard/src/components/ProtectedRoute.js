@@ -10,18 +10,18 @@ const ProtectedRoute = ({ children }) => {
         axios.get("https://trade-axis-backend.vercel.app/verify", {
             withCredentials: true
         })
-        .then((res) => {
+            .then((res) => {
 
-            if (res.data.success) {
-                setIsAuthenticated(true);
-            } else {
+                if (res.data.success) {
+                    setIsAuthenticated(true);
+                } else {
+                    setIsAuthenticated(false);
+                }
+
+            })
+            .catch(() => {
                 setIsAuthenticated(false);
-            }
-
-        })
-        .catch(() => {
-            setIsAuthenticated(false);
-        });
+            });
 
     }, []);
 
@@ -30,8 +30,11 @@ const ProtectedRoute = ({ children }) => {
     }
 
     if (isAuthenticated === false) {
-    return <h3>Authentication failed. Please login again.</h3>;
-}
+        window.location.replace(
+            "https://trade-axis-frontend-omega.vercel.app/login"
+        );
+        return null;
+    }
 
     return children;
 };
