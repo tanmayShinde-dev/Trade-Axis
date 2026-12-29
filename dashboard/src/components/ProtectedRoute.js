@@ -30,9 +30,8 @@ const ProtectedRoute = ({ children }) => {
     }
 
     if (isAuthenticated === false) {
-        window.location.replace("https://trade-axis-frontend-omega.vercel.app/login");
-        return null;
-    }
+    return <h3>Authentication failed. Please login again.</h3>;
+}
 
     return children;
 };
