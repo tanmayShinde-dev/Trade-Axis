@@ -25,6 +25,29 @@ const url = process.env.MONGO_URL;
 
 const app = express();
 
+let connectionPromise = null;
+
+const connectDB = async () => {
+
+    if (mongoose.connection.readyState === 1) {
+        return;
+    }
+
+    if (!connectionPromise) {
+
+        connectionPromise = mongoose.connect(url)
+            .then(() => {
+                console.log("MONGODB Connected");
+            })
+            .finally(() => {
+                connectionPromise = null;
+            });
+
+    }
+
+    await connectionPromise;
+};
+
 app.use(cors({
     origin: [
         "http://localhost:3000",
@@ -36,6 +59,26 @@ app.use(cors({
 }));
 app.use(bodyParser.json());
 app.use(cookieParser());
+
+app.use(async (req, res, next) => {
+
+    try {
+
+        await connectDB();
+
+        next();
+
+    } catch (error) {
+
+        console.error("MongoDB Error:", error.name, error.message);
+
+        res.status(503).json({
+            message: "Database connection failed"
+        });
+
+    }
+
+});
 
 app.use(orderRoutes);
 
@@ -209,13 +252,7 @@ app.get('/allPositions', userVerification, async (req, res) => {
 
 // });
 
-mongoose.connect(url)
-    .then(() => {
-        console.log("MONGODB Connected");
-    })
-    .catch((err) => {
-        console.log("MongoDB Error:", err.message);
-    });
+
 
 if (process.env.NODE_ENV !== "production") {
     app.listen(PORT, () => {
