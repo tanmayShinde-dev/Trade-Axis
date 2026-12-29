@@ -27,34 +27,12 @@ router.get("/verify", userVerification, (req, res) => {
 
 });
 
-router.get("/check-session", (req, res) => {
+router.get("/check-session", userVerification, (req, res) => {
 
-    const token = req.cookies?.token;
+    res.json({
+        success: true
+    });
 
-    if (!token) {
-        return res.status(401).json({
-            success: false
-        });
-    }
-
-    try {
-
-        require("jsonwebtoken").verify(
-            token,
-            process.env.TOKEN_KEY
-        );
-
-        return res.status(200).json({
-            success: true
-        });
-
-    } catch (error) {
-
-        return res.status(401).json({
-            success: false
-        });
-
-    }
 });
 
 module.exports = router;
